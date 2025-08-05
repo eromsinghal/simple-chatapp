@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <style>
+        body {
+            background-color: bisque;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+
+        }
+            h1 {
+      color: #333;
+    }
+
+    #message {
+      width: 300px;
+      padding: 10px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    #sendBtn {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #sendBtn:hover {
+      background-color: #3730a3;
+    }
+
+    #messages {
+      width: 360px;
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    #messages p {
+      margin: 8px 0;
+      padding: 10px;
+      background: #e0e7ff;
+      border-radius: 6px;
+    }
+    </style>
+</head>
+
+<body>
+    <h1>Chatting</h1>
+    <input type="text" id="message" placeholder="Enter Message" />
+    <button id="sendBtn">Send</button>
+    <div id="messages"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const sendBtn = document.getElementById('sendBtn')
+        const messageInput = document.getElementById('message');
+        const allMessages = document.getElementById('messages')
+        socket.on('message', (message) => {
+            const p = document.createElement('p');
+            p.innerText = message;
+            allMessages.appendChild(p);
+        });
+        sendBtn.addEventListener("click", (e) => {
+            const message = messageInput.value;
+            console.log(message);
+            socket.emit('user-message', message);
+            messageInput.value = '';
+        })
+
+    </script>
+</body>
+
+</html>
